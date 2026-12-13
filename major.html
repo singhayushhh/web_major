@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ek ka Double Bank</title>
+    <link rel="stylesheet" href="major.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>🏦 Ek ka Double Bank</h2>
+        <p>Secure Banking | Smart Registration</p>
+    </header>
+
+    <main class="container">
+
+        <!-- STEP 1: MOBILE VERIFICATION -->
+        <section class="card" id="otpPage">
+            <h1>Welcome!</h1>
+            <p>Verify your mobile number to start registration.</p>
+
+            <label for="phone">Mobile Number</label>
+            <div class="phone-box">
+                <span>+91</span>
+                <input type="tel" id="phone" placeholder="Enter 10 digit number" maxlength="10" pattern="[6-9][0-9]{9}"
+                    required>
+            </div>
+
+            <button type="button" onclick="generateOTP()">
+                Generate OTP
+            </button>
+
+            <div id="otpArea" class="hidden">
+                <p id="otpHint"></p>
+                <label for="otp">Enter OTP</label>
+                <input type="text" id="otp" placeholder="Enter 6 digit OTP" maxlength="6" inputmode="numeric">
+                <p id="timer"></p>
+
+                <button type="button" onclick="verifyOTP()">
+                    Verify OTP
+                </button>
+
+                <button type="button" class="secondary" onclick="generateOTP()">Resend OTP</button>
+            </div>
+
+            <p id="otpMessage" class="message" aria-live="polite"></p>
+        </section>
+
+        <!-- STEP 2: REGISTRATION FORM -->
+        <section class="card hidden" id="registerPage">
+            <h1>Account Registration</h1>
+            <p>Fill in your details to create your account.</p>
+
+            <form id="registerForm">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter full name" required minlength="3">
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="example@gmail.com" required>
+
+                <label for="mobile">Mobile Number</label>
+                <input type="tel" id="mobile" readonly required>
+
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Create password" required>
+
+                <div class="strength">
+                    <div class="bar"><span id="bar"></span></div>
+                    <small id="strengthText">Password Strength: Weak</small>
+                </div>
+
+                <label for="confirm">Confirm Password</label>
+                <div class="password-box">
+                    <input type="password" id="confirm" placeholder="Confirm password" required>
+                    <button type="button" id="togglePassword" class="toggle">Show</button>
+                </div>
+
+
+                <div class="terms-box">
+                    <h3>Terms & Conditions</h3>
+
+                    <p>By creating an account with Ek ka Double Bank, you agree to the following terms:</p>
+
+                    <ul>
+                        <li>You must be at least 18 years old to open an account.</li>
+                        <li>You must provide accurate and valid personal information.</li>
+                        <li>Your registered mobile number and email address must belong to you.</li>
+                        <li>You are responsible for keeping your password confidential.</li>
+                        <li>Never share your password or OTP with anyone.</li>
+                        <li>You agree to receive account-related notifications.</li>
+                        <li>Providing false information may result in rejection of your registration.</li>
+                        <li>Your personal information will be handled according to the bank's privacy policy.</li>
+                    </ul>
+
+                    <label class="terms-agreement">
+                        <input type="checkbox" id="terms" required>
+                        I have read and agree to the Terms & Conditions.
+                    </label>
+
+                    <small class="error-message" id="termsError"></small>
+                </div>
+
+
+                <button type="submit">Register Now</button>
+
+                <p id="formMessage" class="message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- STEP 3: SUCCESS -->
+        <section class="card hidden" id="successPage">
+            <h1>🎉 Registration Successful!</h1>
+            <p>Welcome to Ek ka Double Bank.</p>
+            <div id="userDetails"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Ek ka Double Bank | All Rights Reserved</p>
+    </footer>
+
+
+
+</body>
+
+</html>
+
+<script src="major.js"></script>
