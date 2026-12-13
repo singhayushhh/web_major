@@ -1,0 +1,201 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    color: #26364a;
+}
+
+header {
+    background: #102c50;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+header h2 {
+    margin-bottom: 6px;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000015;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 8px 22px #00000025;
+    transform: translateY(-3px);
+}
+
+h1 {
+    color: #102c50;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.card > p {
+    text-align: center;
+    margin-bottom: 22px;
+    color: #68778a;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #2469aa;
+    box-shadow: 0 0 5px #2469aa55;
+}
+
+.phone-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.phone-box span {
+    background: #e8edf4;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 18px;
+    background: #102c50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #245c91;
+    transform: scale(1.02);
+}
+
+.secondary {
+    background: #b18a38;
+}
+
+.secondary:hover {
+    background: #8d6b29;
+}
+
+.password-box {
+    display: flex;
+    gap: 8px;
+}
+
+.password-box input {
+    flex: 1;
+    min-width: 0;
+}
+
+.toggle {
+    width: 65px;
+    margin-top: 0;
+    padding: 8px;
+}
+
+.strength {
+    margin-top: 10px;
+}
+
+.bar {
+    height: 8px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    transition: 0.3s;
+    background: #d9534f;
+}
+
+.strength small {
+    display: block;
+    margin-top: 6px;
+}
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    margin-top: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #68778a;
+    font-size: 13px;
+}
+
+#userDetails {
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 17px 10px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
